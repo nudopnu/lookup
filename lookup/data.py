@@ -12,7 +12,7 @@ CACHE = "data/entries.pkl"
 
 def _proxy(skip_lines = 0, limit=None):
     i = 0
-    import_file = Path("data/cnnmbkccks-1439324973-79uee6.txt")
+    import_file = Path.home() / Path("lookup/cnnmbkccks-1439324973-79uee6.txt")
     if not import_file.exists():
         logger.error(f"Missing import file: {import_file.absolute()}")
         sys.exit()

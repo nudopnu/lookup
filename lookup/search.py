@@ -1,6 +1,7 @@
 from functools import cache
 from collections import defaultdict
 
+
 class Search:
 
     def __init__(self, entries: dict[str, dict]):
@@ -17,32 +18,31 @@ class Search:
             return 0, []
         q = query.lower()
         matches = []
-        max_ger_len = 20
-        i = 0
         for key, entry in self.entries.items():
             k = key.lower()
             if q not in k:
                 continue
+
             # Scoring: niedrigere Zahl = besser
             if k == q:
                 score = 0            # exakter Treffer
             elif k.startswith(q):
-                score = 1            # "encompass..." 
+                score = 1            # "encompass..."
             elif (" " + q) in k:
                 score = 2            # "to encompass"  (Wortanfang)
             else:
                 score = 3            # irgendwo drin
-            
+
             score += self.penalty[entry["type"]]
-            
-            # Bei gleichem Score: kürzere Einträge bevorzugen
-            matches.append((score, len(k), key, entry))
 
-            i += 1
-            max_ger_len = min(max(len(entry["ger"]), max_ger_len), 50)
+            # Excess length: how many characters beyond the query
+            # Shorter matches (closer to query length) rank higher within same score
+            excess = len(k) - len(q)
+            matches.append((score, excess, key, entry))
 
-            if i >= limit:
-                break
-        
         matches.sort(key=lambda x: (x[0], x[1]))
-        return max_ger_len, [m[3] for m in matches[:limit]]
+        top = matches[:limit]
+        max_ger_len = 20
+        for m in top:
+            max_ger_len = min(max(len(m[3]["ger"]), max_ger_len), 50)
+        return max_ger_len, [m[3] for m in top]
