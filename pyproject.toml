@@ -1,0 +1,7 @@
+[project]
+name = "dict"
+version = "1.0.0"
+description = "A tool to lookup english words for a german translation"
+
+[project.scripts]
+hello = "core.cli:run"
