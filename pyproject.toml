@@ -4,4 +4,7 @@ version = "1.0.0"
 description = "A tool to lookup english words for a german translation"
 
 [project.scripts]
-lookup = "src.cli:run"
+lookup = "lookup.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
