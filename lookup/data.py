@@ -3,7 +3,9 @@ import html
 import csv
 import pickle
 
+
 CACHE = "data/entries.pkl"
+
 
 def _proxy(skip_lines = 0, limit=None):
     i = 0
@@ -21,7 +23,7 @@ def _load_from_csv(limit=None):
     file = _proxy(skip_lines=9, limit=limit)
     reader = csv.DictReader(file, delimiter='\t',fieldnames=["ger", "eng", "type", "info"])
     entries = {}
-    for idx, entry in enumerate(reader):
+    for entry in reader:
         eng = entry["eng"]
         entries[eng] = entry
     return entries

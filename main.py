@@ -1,4 +1,4 @@
-from core.cli import run
+from lookup.cli import run
 
 if __name__ == "__main__":
     run()

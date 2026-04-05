@@ -3,8 +3,8 @@ import textwrap
 import shutil
 import itertools
 
-from core import data
-from core.search import Search
+from lookup import data
+from lookup.search import Search
 
 
 # --- Plattformabhängiges getch ---
